@@ -11,14 +11,14 @@ services:
       - PASSWORD=${DB_PASSWORD}
     volumes:
       - odoo_web_data:/var/lib/odoo
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./addons:/mnt/extra-addons
     networks:
       - shared_db_net
     restart: unless-stopped
 
 volumes:
-  - odoo_web_data:/var/lib/odoo
-  - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
-  - ./addons:/mnt/extra-addons
+  odoo_web_data:
 
 networks:
   shared_db_net:
