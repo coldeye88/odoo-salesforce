@@ -1,0 +1,24 @@
+services:
+  odoo:
+    image: odoo:18.0
+    container_name: odoo_salesforce
+    ports:
+      - "${ODOO_PORT}:8069"
+    environment:
+      - HOST=${DB_HOST}
+      - PORT=${DB_PORT}
+      - USER=${DB_USER}
+      - PASSWORD=${DB_PASSWORD}
+    volumes:
+      - odoo_web_data:/var/lib/odoo
+    networks:
+      - shared_db_net
+    restart: unless-stopped
+
+volumes:
+  odoo_web_data:
+
+networks:
+  shared_db_net:
+    external: true
+    name: shared_db_net
