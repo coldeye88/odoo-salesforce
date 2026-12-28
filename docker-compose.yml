@@ -16,7 +16,9 @@ services:
     restart: unless-stopped
 
 volumes:
-  odoo_web_data:
+  - odoo_web_data:/var/lib/odoo
+  - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+  - ./addons:/mnt/extra-addons
 
 networks:
   shared_db_net:
